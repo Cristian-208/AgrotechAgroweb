@@ -1,0 +1,56 @@
+version: "3.8"
+
+# ============================================================
+# UPEC Weather Dashboard — Docker Compose
+#
+# Instrucciones:
+#   1. cp .env.template .env && completar credenciales
+#   2. docker-compose up -d
+#   3. Abrir http://localhost:5173
+#
+# Para detener: docker-compose down
+# Para ver logs: docker-compose logs -f
+# ============================================================
+
+services:
+
+  # ── BACKEND (FastAPI + Python) ───────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: upec_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - USE_MOCK=${USE_MOCK:-false}
+      - ALLOW_MOCK_FALLBACK=${ALLOW_MOCK_FALLBACK:-false}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── FRONTEND (React + Nginx) ─────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: upec_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ─────────────────────────────────────────────────────────
+# Para producción UPEC (no hackathon):
+#   - Agregar servicio nginx como reverse proxy con SSL
+#   - Montar certificado Let's Encrypt
+#   - Cambiar puertos a 80/443
+# ─────────────────────────────────────────────────────────

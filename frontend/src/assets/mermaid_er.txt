@@ -1,0 +1,425 @@
+erDiagram
+    params {
+        int PARID
+        varchar PARCODE
+        varchar PARNAME
+        varchar UNIT
+        float DISPFACTOR
+        float DISPOFFSET
+        varchar DISPUNIT
+        varchar PARDESCRIPTION
+    }
+    displayunits {
+        int PARID
+        int UNITNR
+        float FACTOR
+        float OFFSET
+        varchar UNIT
+    }
+    locations {
+        int LOCID
+        int PARENTLOCID
+        varchar LOCNAME
+        varchar LOCCODE
+        int LOCTYPE
+        varchar LOCDESCRIPTION
+        image LOCREMARKS
+        int MAPCOLOR
+        int MAPX
+        int MAPY
+        float MAPLEFT
+        float MAPTOP
+        float MAPRIGHT
+        float MAPBOTTOM
+        int MAPMODE
+        int MAPTYPE
+        image MAPFILE
+        int JPGX
+        int JPGY
+        int JPGWIDTH
+        int JPGHEIGHT
+        image JPGFILE
+        int DAQID
+        varchar DAQCODE
+        int REFRESHRATE
+        int DISPLAYRIGHT
+    }
+    DAQUnits ||--o{ locations : "DAQID"
+    tags {
+        int TAGID
+        int LOCID
+        int ORDERNR
+        varchar TAGNAME
+        varchar TAGCODE
+        int PARID
+        int MODIFICATIONFLAGS
+        datetime MODIFICATIONTIME
+        int TAGTYPE
+        int NAMETABLEID
+        int DECIMALS
+        float TARGET
+        float MINRANGE
+        float LOLOLIM
+        float LOLIM
+        float HILIM
+        float HIHILIM
+        float MAXRANGE
+        float ALARMFLAGS
+        float HYS
+        float ALARMWINDOW
+        float TIMELIM
+        int LOLOALARM
+        int LOALARM
+        int HIALARM
+        int HIHIALARM
+        int TIMEALARM
+        int LOGFLAGS
+        float MAXAGE
+        varchar DAQTAG
+        int CNVTABLEID
+        int FACTORMODE
+        float FACTOR
+        float OFFSET
+        varchar TARGETCMD
+        varchar MINRANGECMD
+        varchar LOLOLIMCMD
+        varchar LOLIMCMD
+        varchar HILIMCMD
+        varchar HIHILIMCMD
+        varchar MAXRANGECMD
+        varchar HYSCMD
+        int INPUTREFCNT
+        float CALCWINDOW
+        float CALCWINDOWSHIFT
+        int CALCMODE
+        float MEDIANSPAN
+        image CALCSCRIPT
+        int CALCDISABLED
+        int DISPLAYMODE
+        int DISPLAYRIGHT
+        float MAPX
+        float MAPY
+        int JPGX
+        int JPGY
+        varchar TAGDESCRIPTION
+        image TAGREMARKS
+    }
+    locations ||--o{ tags : "LOCID"
+    nametables ||--o{ tags : "NAMETABLEID"
+    conversiontables ||--o{ tags : "CNVTABLEID"
+    SetpointTags {
+        int TAGID
+        int SETPOINTTAGID
+        int ORDERNR
+        int SETPOINTTYPE
+    }
+    tags ||--o{ SetpointTags : "TAGID"
+    InputTags {
+        int TAGID
+        int INPUTTAGID
+        int ORDERNR
+    }
+    tags ||--o{ InputTags : "TAGID"
+    DensityTags {
+        int PRODUCTTAGID
+        int DENSITYTAGID
+    }
+    nametables {
+        int NAMETABLEID
+        varchar NAMETABLENAME
+        int TABLETYPE
+    }
+    nametableitems {
+        int NAMETABLEID
+        float FROMVALUE
+        float TOVALUE
+        varchar ITEMCODE
+        varchar ITEMNAME
+        int CNVTABLEID
+        float DENSITYVALUE
+        float TEMPVALUE
+        float CORRVALUE
+    }
+    nametables ||--o{ nametableitems : "NAMETABLEID"
+    conversiontables ||--o{ nametableitems : "CNVTABLEID"
+    conversiontables {
+        int CNVTABLEID
+        varchar CNVTABLENAME
+        int CNVMODE
+        image CNVSCRIPT
+    }
+    conversiontableitems {
+        int CNVTABLEID
+        float DEVVALUE
+        float ENGVALUE
+    }
+    conversiontables ||--o{ conversiontableitems : "CNVTABLEID"
+    recentvalues {
+        int TAGID
+        datetime TIMEOFMEASUREMENT
+        float MEASUREDVALUE
+    }
+    tags ||--o{ recentvalues : "TAGID"
+    measurements {
+        int TAGID
+        datetime TIMEOFMEASUREMENT
+        float MEASUREDVALUE
+    }
+    tags ||--o{ measurements : "TAGID"
+    originalvalues {
+        int TAGID
+        datetime TIMEOFMEASUREMENT
+        float MEASUREDVALUE
+        int FLAG
+    }
+    tags ||--o{ originalvalues : "TAGID"
+    charts {
+        int CHARTID
+        int LOCID
+        int LINKID
+        int ORDERNR
+        varchar CHARTNAME
+        int DISPLAYRIGHT
+        int REFRESHRATE
+        float FIXEDPERIOD
+        int DISPLAYMODE
+        float MAPX
+        float MAPY
+        int JPGX
+        int JPGY
+        int WIDTH
+        int HEIGHT
+        varchar CHARTDESCRIPTION
+        image CHARTFILE
+    }
+    locations ||--o{ charts : "LOCID"
+    chartparams {
+        int CHARTID
+        int PARID
+        varchar PARNAME
+        int PARTYPE
+        varchar PARVALUE
+        varchar PARDESCRIPTION
+    }
+    charts ||--o{ chartparams : "CHARTID"
+    chartqueries {
+        int CHARTID
+        int QUERYID
+        varchar QUERYNAME
+        int BASETIMEOUT
+        int DAYTIMEOUT
+        image QUERYDATA
+    }
+    charts ||--o{ chartqueries : "CHARTID"
+    chartseries {
+        int CHARTID
+        int QUERYID
+        varchar SERIESNAME
+    }
+    charts ||--o{ chartseries : "CHARTID"
+    reports {
+        int REPORTID
+        int LOCID
+        int LINKID
+        int ORDERNR
+        varchar REPORTNAME
+        int DISPLAYRIGHT
+        int REPORTFORMAT
+        varchar REPORTDESCRIPTION
+        varchar CONTENTTYPE
+        image REPORTFILE
+        image PACKAGETEMPLATE
+        varchar FILENAMEINPACKAGE
+        int DISPLAYMODE
+        int REFRESHRATE
+        float MAPX
+        float MAPY
+        int JPGX
+        int JPGY
+        int WIDTH
+        int HEIGHT
+        int HOSTID
+        varchar ADDRESSEE
+        int FILENAMEMODE
+        varchar FILENAMEPREFIX
+        varchar FILENAMEFORMAT
+        varchar FILENAMETRAIL
+        datetime STARTTIME
+        datetime SCHEDULETIME
+        int PERIODTYPE
+        int PERIODCNT
+        int DELIVERYERROR
+    }
+    locations ||--o{ reports : "LOCID"
+    reportparams {
+        int REPORTID
+        int PARID
+        varchar PARNAME
+        int PARTYPE
+        varchar PARVALUE
+        varchar PARDESCRIPTION
+    }
+    reports ||--o{ reportparams : "REPORTID"
+    reportqueries {
+        int REPORTID
+        int QUERYID
+        varchar QUERYNAME
+        int BASETIMEOUT
+        int DAYTIMEOUT
+        int QUERYFLAGS
+        image QUERYDATA
+    }
+    reports ||--o{ reportqueries : "REPORTID"
+    reporthosts {
+        int HOSTID
+        varchar HOSTNAME
+        int HOSTTYPE
+        varchar HOSTADR
+        varchar USERNAME
+        varchar USERCODE
+        varchar USERPSW
+        int SECURITY
+        image CERTIFICATE
+    }
+    tagcomments {
+        int TAGID
+        datetime TIMEOFCOMMENT
+        varchar COMMENT
+    }
+    tags ||--o{ tagcomments : "TAGID"
+    recentcomments {
+        int TAGID
+        datetime TIMEOFCOMMENT
+        varchar COMMENT
+    }
+    tags ||--o{ recentcomments : "TAGID"
+    comments {
+        int LOCID
+        datetime TIMEOFCOMMENT
+        varchar COMMENT
+    }
+    locations ||--o{ comments : "LOCID"
+    users {
+        int USERID
+        int USERCODE
+        varchar USERNAME
+        varchar USERPSW
+        int USERRIGHT
+        datetime EXPIRATIONDATE
+        int ROOTLOCID
+        varchar FULLNAME
+        varchar PHONE
+        varchar EMAIL
+        varchar WEBPROFILE
+    }
+    locationusers {
+        int LOCID
+        int USERID
+        int ACCESSRIGHT
+    }
+    locations ||--o{ locationusers : "LOCID"
+    users ||--o{ locationusers : "USERID"
+    accesslog {
+        int USERID
+        datetime TIMEOFACCESS
+        varchar HOST
+        varchar REMOTEIP
+    }
+    users ||--o{ accesslog : "USERID"
+    activitylog {
+        int ACTIVITYTYPE
+        int ACTIVITYITEMID
+        datetime TIMEOFACTIVITY
+    }
+    DAQUnits {
+        int DAQID
+        varchar STATIONNAME
+        varchar DAQNAME
+        varchar DRIVERNAME
+        int SRCCNT
+        int INTERVALTYPE
+        int INTERVALCNT
+        int RETRIES
+        datetime SCHEDULETIME
+        int CMDFLAGS
+        int DAQERROR
+        int CMDERROR
+        int ADDNEWTAGS
+        int CONNECTIONTYPE
+        image CONNECTIONPROPERTIES
+        image DRIVERPROPERTIES
+    }
+    DAQRecognizers {
+        int RECOGNIZERID
+        int TCPPORT
+        varchar STATIONNAME
+        varchar RECOGNIZERNAME
+        varchar DRIVERNAME
+        int ORDERNR
+        image RECOGNITIONPROPERTIES
+    }
+    DataEditorTags {
+        int DATAEDITORID
+        int TAGID
+        int TAGMODE
+    }
+    tags ||--o{ DataEditorTags : "TAGID"
+    DigitalAssets {
+        int ASSETID
+        int LOCID
+        int LINKID
+        int ORDERNR
+        varchar ASSETNAME
+        int DISPLAYMODE
+        int DISPLAYRIGHT
+        float MAPX
+        float MAPY
+        int JPGX
+        int JPGY
+        int WIDTH
+        int HEIGHT
+        datetime TIMEOFASSET
+        varchar CONTENTTYPE
+        varchar DESCRIPTION
+        image ASSETDATA
+    }
+    locations ||--o{ DigitalAssets : "LOCID"
+    messengerpropertiesa {
+        char PropName
+        varchar PropValue
+    }
+    messengerpropertiesb {
+        char FldName
+        image FldBlob
+    }
+    messengermessages {
+        int MsgSequenceNumber
+        int MsgTagNumber
+        datetime MsgTime
+        int MsgType
+        int MsgCategory
+        int MsgStatus
+        varchar MsgOriginCode
+        varchar MsgOriginName
+        datetime MsgEventTime
+        varchar MsgEventText
+        int MsgReviserID
+        varchar MsgReviserName
+    }
+    messengerhistory {
+        int MsgSequenceNumber
+        datetime MsgTime
+        int MsgType
+        int MsgCategory
+        int MsgStatus
+        varchar MsgMonitor
+        varchar MsgRootLevel
+        varchar MsgSubLevels
+        datetime MsgEventTime
+        varchar MsgEventText
+        int MsgRecipientID
+        varchar MsgRecipientName
+        datetime MsgReviseTime
+        int MsgReviserID
+        varchar MsgReviserName
+    }
